@@ -1,0 +1,248 @@
+{
+  "n_images": 3197,
+  "results": {
+    "ResNet50": {
+      "metrics": {
+        "Accuracy": 0.82139505786675,
+        "Precision": 0.8309178743961353,
+        "Recall": 0.7869281045751634,
+        "F1 Score": 0.8083249412554548,
+        "ROC AUC": 0.8865640597370722,
+        "Cohen Kappa": 0.6413527277328164
+      },
+      "confusion_matrix": [
+        [
+          1422,
+          245
+        ],
+        [
+          326,
+          1204
+        ]
+      ],
+      "type": "model"
+    },
+    "VGG16": {
+      "metrics": {
+        "Accuracy": 0.8179543321864248,
+        "Precision": 0.8773885350318471,
+        "Recall": 0.7202614379084967,
+        "F1 Score": 0.7910983488872936,
+        "ROC AUC": 0.8788916726458629,
+        "Cohen Kappa": 0.6325346866049883
+      },
+      "confusion_matrix": [
+        [
+          1513,
+          154
+        ],
+        [
+          428,
+          1102
+        ]
+      ],
+      "type": "model"
+    },
+    "Xception": {
+      "metrics": {
+        "Accuracy": 0.8285893024710667,
+        "Precision": 0.866965620328849,
+        "Recall": 0.7581699346405228,
+        "F1 Score": 0.8089260808926081,
+        "ROC AUC": 0.885327248275835,
+        "Cohen Kappa": 0.6547676756689438
+      },
+      "confusion_matrix": [
+        [
+          1489,
+          178
+        ],
+        [
+          370,
+          1160
+        ]
+      ],
+      "type": "model"
+    },
+    "Soft Voting": {
+      "metrics": {
+        "Accuracy": 0.8395370659993744,
+        "Precision": 0.8826185101580135,
+        "Recall": 0.7666666666666667,
+        "F1 Score": 0.8205666316894019,
+        "ROC AUC": 0.9006175235541127,
+        "Cohen Kappa": 0.6767386428613242
+      },
+      "confusion_matrix": [
+        [
+          1511,
+          156
+        ],
+        [
+          357,
+          1173
+        ]
+      ],
+      "type": "ensemble"
+    },
+    "Hard Voting": {
+      "metrics": {
+        "Accuracy": 0.8379730997810447,
+        "Precision": 0.8798798798798799,
+        "Recall": 0.7660130718954249,
+        "F1 Score": 0.8190076869322153,
+        "ROC AUC": 0.8350161340280963,
+        "Cohen Kappa": 0.6736143876872477
+      },
+      "confusion_matrix": [
+        [
+          1507,
+          160
+        ],
+        [
+          358,
+          1172
+        ]
+      ],
+      "type": "ensemble"
+    },
+    "Weighted Soft Voting": {
+      "metrics": {
+        "Accuracy": 0.8379730997810447,
+        "Precision": 0.8770491803278688,
+        "Recall": 0.769281045751634,
+        "F1 Score": 0.8196378830083565,
+        "ROC AUC": 0.899676143202732,
+        "Cohen Kappa": 0.6737024911413475
+      },
+      "confusion_matrix": [
+        [
+          1502,
+          165
+        ],
+        [
+          353,
+          1177
+        ]
+      ],
+      "type": "ensemble"
+    }
+  },
+  "by_body_part": [
+    {
+      "Body Part": "ELBOW",
+      "Images": 465,
+      "Accuracy": 0.871,
+      "Precision": 0.925,
+      "Recall": 0.8043,
+      "F1 Score": 0.8605,
+      "ROC AUC": 0.9296,
+      "Cohen Kappa": 0.7415
+    },
+    {
+      "Body Part": "FINGER",
+      "Images": 461,
+      "Accuracy": 0.7939,
+      "Precision": 0.8585,
+      "Recall": 0.7368,
+      "F1 Score": 0.793,
+      "ROC AUC": 0.8765,
+      "Cohen Kappa": 0.5902
+    },
+    {
+      "Body Part": "FOREARM",
+      "Images": 301,
+      "Accuracy": 0.8439,
+      "Precision": 0.9262,
+      "Recall": 0.7483,
+      "F1 Score": 0.8278,
+      "ROC AUC": 0.9004,
+      "Cohen Kappa": 0.6879
+    },
+    {
+      "Body Part": "HAND",
+      "Images": 460,
+      "Accuracy": 0.7935,
+      "Precision": 0.8615,
+      "Recall": 0.5926,
+      "F1 Score": 0.7022,
+      "ROC AUC": 0.8587,
+      "Cohen Kappa": 0.5523
+    },
+    {
+      "Body Part": "HUMERUS",
+      "Images": 288,
+      "Accuracy": 0.9028,
+      "Precision": 0.8836,
+      "Recall": 0.9214,
+      "F1 Score": 0.9021,
+      "ROC AUC": 0.9288,
+      "Cohen Kappa": 0.8056
+    },
+    {
+      "Body Part": "SHOULDER",
+      "Images": 563,
+      "Accuracy": 0.8171,
+      "Precision": 0.8114,
+      "Recall": 0.8201,
+      "F1 Score": 0.8157,
+      "ROC AUC": 0.88,
+      "Cohen Kappa": 0.6341
+    },
+    {
+      "Body Part": "WRIST",
+      "Images": 659,
+      "Accuracy": 0.8634,
+      "Precision": 0.9084,
+      "Recall": 0.7729,
+      "F1 Score": 0.8352,
+      "ROC AUC": 0.924,
+      "Cohen Kappa": 0.7199
+    }
+  ],
+  "body_part_model": "Weighted Soft Voting",
+  "original_results": {
+    "ResNet50": {
+      "Accuracy": 0.8273,
+      "Precision": 0.8434,
+      "Recall": 0.785,
+      "F1 Score": 0.8131,
+      "ROC AUC": 0.8894
+    },
+    "VGG16": {
+      "Accuracy": 0.8273,
+      "Precision": 0.8498,
+      "Recall": 0.7765,
+      "F1 Score": 0.8115,
+      "ROC AUC": 0.8876
+    },
+    "Xception": {
+      "Accuracy": 0.8123,
+      "Precision": 0.8849,
+      "Recall": 0.6987,
+      "F1 Score": 0.7809,
+      "ROC AUC": 0.8789
+    },
+    "Soft Voting": {
+      "Accuracy": 0.837,
+      "Precision": 0.8842,
+      "Recall": 0.7588,
+      "F1 Score": 0.8167,
+      "ROC AUC": 0.9
+    },
+    "Hard Voting": {
+      "Accuracy": 0.8352,
+      "Precision": 0.8814,
+      "Recall": 0.7575,
+      "F1 Score": 0.8148,
+      "ROC AUC": 0.832
+    },
+    "Weighted Soft Voting": {
+      "Accuracy": 0.8386,
+      "Precision": 0.8778,
+      "Recall": 0.7699,
+      "F1 Score": 0.8203,
+      "ROC AUC": 0.9
+    }
+  }
+}

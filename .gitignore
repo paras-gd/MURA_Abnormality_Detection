@@ -1,0 +1,15 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+
+# MURA dataset (Stanford licence does not allow redistribution - download it yourself)
+data/*
+!data/PUT_MURA_HERE.txt
+
+# Logs and run markers
+*.log
+train_done.txt
+
+# Office lock files
+~$*

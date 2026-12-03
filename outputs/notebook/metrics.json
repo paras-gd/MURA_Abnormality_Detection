@@ -1,0 +1,524 @@
+{
+ "n_images": 3197,
+ "source": "Mura Study Final.ipynb",
+ "results": {
+  "ResNet50": {
+   "metrics": {
+    "Accuracy": 0.8273381294964028,
+    "Precision": 0.8433988764044944,
+    "Recall": 0.7849673202614379,
+    "F1 Score": 0.8131347325660122,
+    "ROC AUC": 0.8893770265554732
+   },
+   "type": "model"
+  },
+  "VGG16": {
+   "metrics": {
+    "Accuracy": 0.8273381294964028,
+    "Precision": 0.8497854077253219,
+    "Recall": 0.7764705882352941,
+    "F1 Score": 0.8114754098360656,
+    "ROC AUC": 0.8875554300904525
+   },
+   "type": "model"
+  },
+  "Xception": {
+   "metrics": {
+    "Accuracy": 0.8123240538004379,
+    "Precision": 0.8849337748344371,
+    "Recall": 0.6986928104575163,
+    "F1 Score": 0.7808619430241052,
+    "ROC AUC": 0.8788697162528278
+   },
+   "type": "model"
+  },
+  "Soft Voting": {
+   "metrics": {
+    "Accuracy": 0.837,
+    "Precision": 0.8842,
+    "Recall": 0.7588,
+    "F1 Score": 0.8167,
+    "ROC AUC": 0.9
+   },
+   "type": "ensemble"
+  },
+  "Hard Voting": {
+   "metrics": {
+    "Accuracy": 0.8352,
+    "Precision": 0.8814,
+    "Recall": 0.7575,
+    "F1 Score": 0.8148,
+    "ROC AUC": 0.832
+   },
+   "type": "ensemble"
+  },
+  "Weighted Soft Voting": {
+   "metrics": {
+    "Accuracy": 0.8386,
+    "Precision": 0.8778,
+    "Recall": 0.7699,
+    "F1 Score": 0.8203,
+    "ROC AUC": 0.9
+   },
+   "type": "ensemble"
+  }
+ },
+ "by_body_part": [
+  {
+   "Body Part": "ELBOW",
+   "Images": 465,
+   "Accuracy": 0.8688,
+   "Precision": 0.9005,
+   "Recall": 0.8261,
+   "F1 Score": 0.8617,
+   "ROC AUC": 0.9258
+  },
+  {
+   "Body Part": "FINGER",
+   "Images": 461,
+   "Accuracy": 0.8156,
+   "Precision": 0.8932,
+   "Recall": 0.7449,
+   "F1 Score": 0.8124,
+   "ROC AUC": 0.8865
+  },
+  {
+   "Body Part": "FOREARM",
+   "Images": 301,
+   "Accuracy": 0.8306,
+   "Precision": 0.9386,
+   "Recall": 0.7086,
+   "F1 Score": 0.8075,
+   "ROC AUC": 0.9073
+  },
+  {
+   "Body Part": "HAND",
+   "Images": 460,
+   "Accuracy": 0.8,
+   "Precision": 0.8489,
+   "Recall": 0.6243,
+   "F1 Score": 0.7195,
+   "ROC AUC": 0.8618
+  },
+  {
+   "Body Part": "HUMERUS",
+   "Images": 288,
+   "Accuracy": 0.9028,
+   "Precision": 0.8889,
+   "Recall": 0.9143,
+   "F1 Score": 0.9014,
+   "ROC AUC": 0.9307
+  },
+  {
+   "Body Part": "SHOULDER",
+   "Images": 563,
+   "Accuracy": 0.7993,
+   "Precision": 0.8161,
+   "Recall": 0.7662,
+   "F1 Score": 0.7904,
+   "ROC AUC": 0.8718
+  },
+  {
+   "Body Part": "WRIST",
+   "Images": 659,
+   "Accuracy": 0.8695,
+   "Precision": 0.8914,
+   "Recall": 0.8068,
+   "F1 Score": 0.847,
+   "ROC AUC": 0.9162
+  }
+ ],
+ "body_part_model": "Weighted Soft Voting",
+ "by_body_part_all": {
+  "ResNet50": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.845161,
+    "Precision": 0.846491,
+    "Recall": 0.83913,
+    "F1 Score": 0.842795,
+    "ROC AUC": 0.914154
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.789588,
+    "Precision": 0.844037,
+    "Recall": 0.744939,
+    "F1 Score": 0.791398,
+    "ROC AUC": 0.871656
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.813953,
+    "Precision": 0.886179,
+    "Recall": 0.721854,
+    "F1 Score": 0.79562,
+    "ROC AUC": 0.903797
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.795652,
+    "Precision": 0.81457,
+    "Recall": 0.650794,
+    "F1 Score": 0.723529,
+    "ROC AUC": 0.838244
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.888889,
+    "Precision": 0.869863,
+    "Recall": 0.907143,
+    "F1 Score": 0.888112,
+    "ROC AUC": 0.933205
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.786856,
+    "Precision": 0.782143,
+    "Recall": 0.78777,
+    "F1 Score": 0.784946,
+    "ROC AUC": 0.854121
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.877086,
+    "Precision": 0.884892,
+    "Recall": 0.833898,
+    "F1 Score": 0.858639,
+    "ROC AUC": 0.907674
+   }
+  ],
+  "VGG16": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.860215,
+    "Precision": 0.887324,
+    "Recall": 0.821739,
+    "F1 Score": 0.853273,
+    "ROC AUC": 0.923793
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.809111,
+    "Precision": 0.853333,
+    "Recall": 0.777328,
+    "F1 Score": 0.813559,
+    "ROC AUC": 0.884332
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.813953,
+    "Precision": 0.905983,
+    "Recall": 0.701987,
+    "F1 Score": 0.791045,
+    "ROC AUC": 0.875806
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.793478,
+    "Precision": 0.850746,
+    "Recall": 0.603175,
+    "F1 Score": 0.705882,
+    "ROC AUC": 0.842383
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.864583,
+    "Precision": 0.825806,
+    "Recall": 0.914286,
+    "F1 Score": 0.867797,
+    "ROC AUC": 0.916988
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.804618,
+    "Precision": 0.8,
+    "Recall": 0.805755,
+    "F1 Score": 0.802867,
+    "ROC AUC": 0.860697
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.849772,
+    "Precision": 0.857664,
+    "Recall": 0.79661,
+    "F1 Score": 0.826011,
+    "ROC AUC": 0.908372
+   }
+  ],
+  "Xception": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.858065,
+    "Precision": 0.960674,
+    "Recall": 0.743478,
+    "F1 Score": 0.838235,
+    "ROC AUC": 0.914709
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.772234,
+    "Precision": 0.903409,
+    "Recall": 0.643725,
+    "F1 Score": 0.751773,
+    "ROC AUC": 0.8555
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.82392,
+    "Precision": 0.953704,
+    "Recall": 0.682119,
+    "F1 Score": 0.795367,
+    "ROC AUC": 0.884415
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.782609,
+    "Precision": 0.839695,
+    "Recall": 0.582011,
+    "F1 Score": 0.6875,
+    "ROC AUC": 0.858763
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.861111,
+    "Precision": 0.884615,
+    "Recall": 0.821429,
+    "F1 Score": 0.851852,
+    "ROC AUC": 0.909363
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.763766,
+    "Precision": 0.808511,
+    "Recall": 0.683453,
+    "F1 Score": 0.740741,
+    "ROC AUC": 0.847381
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.843703,
+    "Precision": 0.884,
+    "Recall": 0.749153,
+    "F1 Score": 0.811009,
+    "ROC AUC": 0.890427
+   }
+  ],
+  "Soft Voting": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.871,
+    "Precision": 0.9208,
+    "Recall": 0.8087,
+    "F1 Score": 0.8611,
+    "ROC AUC": 0.928
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.8113,
+    "Precision": 0.8922,
+    "Recall": 0.7368,
+    "F1 Score": 0.8071,
+    "ROC AUC": 0.8857
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.8339,
+    "Precision": 0.9391,
+    "Recall": 0.7152,
+    "F1 Score": 0.812,
+    "ROC AUC": 0.9067
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.7978,
+    "Precision": 0.8478,
+    "Recall": 0.619,
+    "F1 Score": 0.7156,
+    "ROC AUC": 0.8659
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.8958,
+    "Precision": 0.8873,
+    "Recall": 0.9,
+    "F1 Score": 0.8936,
+    "ROC AUC": 0.9292
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.794,
+    "Precision": 0.8189,
+    "Recall": 0.7482,
+    "F1 Score": 0.782,
+    "ROC AUC": 0.8712
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.871,
+    "Precision": 0.907,
+    "Recall": 0.7932,
+    "F1 Score": 0.8463,
+    "ROC AUC": 0.9147
+   }
+  ],
+  "Hard Voting": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.8731,
+    "Precision": 0.9171,
+    "Recall": 0.8174,
+    "F1 Score": 0.8644,
+    "ROC AUC": 0.8725
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.7983,
+    "Precision": 0.8889,
+    "Recall": 0.7126,
+    "F1 Score": 0.791,
+    "ROC AUC": 0.8049
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.8306,
+    "Precision": 0.9464,
+    "Recall": 0.702,
+    "F1 Score": 0.8061,
+    "ROC AUC": 0.831
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.7978,
+    "Precision": 0.8429,
+    "Recall": 0.6243,
+    "F1 Score": 0.7173,
+    "ROC AUC": 0.7716
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.8889,
+    "Precision": 0.8803,
+    "Recall": 0.8929,
+    "F1 Score": 0.8865,
+    "ROC AUC": 0.889
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.7957,
+    "Precision": 0.8147,
+    "Recall": 0.759,
+    "F1 Score": 0.7858,
+    "ROC AUC": 0.7953
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.8725,
+    "Precision": 0.9073,
+    "Recall": 0.7966,
+    "F1 Score": 0.8484,
+    "ROC AUC": 0.8653
+   }
+  ],
+  "Weighted Soft Voting": [
+   {
+    "Body Part": "ELBOW",
+    "Images": 465,
+    "Accuracy": 0.8688,
+    "Precision": 0.9005,
+    "Recall": 0.8261,
+    "F1 Score": 0.8617,
+    "ROC AUC": 0.9258
+   },
+   {
+    "Body Part": "FINGER",
+    "Images": 461,
+    "Accuracy": 0.8156,
+    "Precision": 0.8932,
+    "Recall": 0.7449,
+    "F1 Score": 0.8124,
+    "ROC AUC": 0.8865
+   },
+   {
+    "Body Part": "FOREARM",
+    "Images": 301,
+    "Accuracy": 0.8306,
+    "Precision": 0.9386,
+    "Recall": 0.7086,
+    "F1 Score": 0.8075,
+    "ROC AUC": 0.9073
+   },
+   {
+    "Body Part": "HAND",
+    "Images": 460,
+    "Accuracy": 0.8,
+    "Precision": 0.8489,
+    "Recall": 0.6243,
+    "F1 Score": 0.7195,
+    "ROC AUC": 0.8618
+   },
+   {
+    "Body Part": "HUMERUS",
+    "Images": 288,
+    "Accuracy": 0.9028,
+    "Precision": 0.8889,
+    "Recall": 0.9143,
+    "F1 Score": 0.9014,
+    "ROC AUC": 0.9307
+   },
+   {
+    "Body Part": "SHOULDER",
+    "Images": 563,
+    "Accuracy": 0.7993,
+    "Precision": 0.8161,
+    "Recall": 0.7662,
+    "F1 Score": 0.7904,
+    "ROC AUC": 0.8718
+   },
+   {
+    "Body Part": "WRIST",
+    "Images": 659,
+    "Accuracy": 0.8695,
+    "Precision": 0.8914,
+    "Recall": 0.8068,
+    "F1 Score": 0.847,
+    "ROC AUC": 0.9162
+   }
+  ]
+ }
+}

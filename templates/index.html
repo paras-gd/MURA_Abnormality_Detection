@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MURA Abnormality Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">X</div>
+    <div>
+      <h1>Musculoskeletal Abnormality Detection</h1>
+      <p>Pretrained CNN models + ensemble learning on the MURA dataset</p>
+    </div>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="predict">Predict</button>
+    <button class="tab" data-tab="results">Results</button>
+    <button class="tab" data-tab="about">How it works</button>
+  </nav>
+</header>
+
+<div id="status" class="status">Checking models…</div>
+
+<main>
+  <!-- ================= PREDICT ================= -->
+  <section id="tab-predict" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Choose an X-ray</h2>
+        <label id="drop" class="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span class="drop-icon">⬆</span>
+          <strong>Drop an X-ray image here</strong>
+          <span>or click to browse (PNG / JPG)</span>
+        </label>
+        <div class="or"><span>or try an image from the MURA validation set</span></div>
+        <div class="sample-row">
+          <select id="sample-part"><option value="">Any body part</option></select>
+          <select id="sample-label">
+            <option value="any">Any label</option>
+            <option value="1">Abnormal only</option>
+            <option value="0">Normal only</option>
+          </select>
+          <button id="sample-btn" class="btn">Random sample</button>
+        </div>
+        <p class="hint" id="sample-hint"></p>
+      </div>
+
+      <div class="card result-card" id="result-card">
+        <h2>2. Result</h2>
+        <div id="placeholder" class="placeholder">Upload an image to see the prediction.</div>
+        <div id="loading" class="loading hidden"><div class="spinner"></div>Analysing with 3 models…</div>
+        <div id="error" class="error hidden"></div>
+        <div id="result" class="hidden">
+          <div id="verdict" class="verdict">
+            <div class="verdict-label" id="verdict-label">—</div>
+            <div class="verdict-sub" id="verdict-sub"></div>
+          </div>
+          <div id="truth" class="truth hidden"></div>
+          <div class="meter"><div class="meter-fill" id="meter-fill"></div><div class="meter-mark"></div></div>
+          <div class="meter-scale"><span>Normal</span><span>threshold 0.5</span><span>Abnormal</span></div>
+          <h3>Individual models</h3>
+          <table class="models-table">
+            <thead><tr><th>Model</th><th>Weight</th><th>P(abnormal)</th><th>Vote</th></tr></thead>
+            <tbody id="models-body"></tbody>
+          </table>
+          <p class="hint" id="timing"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="images-card">
+      <h2>3. Preprocessing steps</h2>
+      <div class="images">
+        <figure><img id="img-original" alt=""><figcaption>Original X-ray</figcaption></figure>
+        <figure><img id="img-gauss" alt=""><figcaption>Gaussian blur (5×5)</figcaption></figure>
+        <figure><img id="img-pre" alt=""><figcaption>Gaussian blur + CLAHE (model input)</figcaption></figure>
+      </div>
+      <p class="hint">Gaussian blur removes noise; CLAHE then boosts local contrast so bone edges and fractures stand out. The last image is what the models see.</p>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="tab-results" class="panel">
+    <div class="card">
+      <h2>Validation results</h2>
+      <p class="hint" id="results-note"></p>
+      <div class="table-wrap"><table class="metrics" id="metrics-table"></table></div>
+    </div>
+    <div class="card" id="body-card">
+      <h2>By body part <select id="body-select" class="inline-select"></select></h2>
+      <div class="table-wrap"><table class="metrics" id="body-table"></table></div>
+    </div>
+    <div class="card">
+      <h2>Plots</h2>
+      <div class="plots" id="plots"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="tab-about" class="panel">
+    <div class="card about">
+      <h2>Pipeline</h2>
+      <ol class="pipeline">
+        <li><b>Dataset</b> MURA v1.1 (Stanford): 40,005 upper-extremity X-rays across 7 body parts (elbow, finger, forearm, hand, humerus, shoulder, wrist), labelled normal or abnormal by radiologists.</li>
+        <li><b>Preprocessing</b> Grayscale → Gaussian blur (5×5) to reduce noise → CLAHE (clip 2.0, 8×8 tiles) to boost local contrast → resized to 264×264, ImageNet normalisation.</li>
+        <li><b>Augmentation</b> Horizontal flip, small rotation, shift/scale, brightness/contrast, blur and noise during training only.</li>
+        <li><b>Transfer learning</b> Three ImageNet-pretrained CNNs fully fine-tuned with a new single-output head: <b>ResNet50</b>, <b>VGG16</b> and <b>Xception</b>. Loss: BCE with logits; optimiser AdamW (lr 1e-4); LR halved on plateau; early stopping on validation AUC; mixed-precision training.</li>
+        <li><b>Ensemble learning</b> The three probabilities are combined. Soft voting (average), hard voting (majority) and <b>weighted soft voting</b> (0.43 · ResNet50 + 0.37 · VGG16 + 0.20 · Xception) were compared; weighted soft voting performed best and powers this demo.</li>
+      </ol>
+      <p class="disclaimer">Academic project. Not a medical device and not for clinical diagnosis.</p>
+    </div>
+  </section>
+</main>
+
+<footer>MURA Abnormality Detection · ResNet50 · VGG16 · Xception · Weighted soft-voting ensemble</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
